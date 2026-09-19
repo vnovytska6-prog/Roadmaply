@@ -1,129 +1,63 @@
 # Roadmaply
 
-Roadmaply is a student career planning web app that turns a career goal into a clear study roadmap. A student enters their course, current skills, career goal, timeline, learning style, and notes. The app creates skill gaps, a 30, 60, and 90 day plan, portfolio project ideas, interview preparation steps, next actions, and learning resources.
+Roadmaply is an AI-assisted career planning web application that I developed as an individual project for the **Microsoft Agents League Hackathon**.
 
-The visible product is called Roadmaply. The original project was built for the Microsoft Agents League Hackathon as a student-friendly reasoning agent demo, but the UI is designed to feel like a real public product instead of showing technical implementation details to normal users.
+It helps students compare their current skills with a career goal and creates a personalised 30-, 60- and 90-day learning roadmap.
 
-## Why I Built It
+## Demo
 
-Career planning can feel confusing for students. It is easy to know the job title you want, but harder to know what to learn this month, what to build, and how to show progress. I wanted Roadmaply to make that next step feel more practical.
+The demo shows how Roadmaply identifies skill gaps and creates a career development plan.
 
-## Problem Statement
-
-Students often get broad advice from search results, job boards, or chatbots. Roadmaply focuses on turning a personal profile into a structured workspace:
-
-- Skill gaps
-- 30, 60, and 90 day roadmap
-- Portfolio proof
-- Interview readiness
-- Learning resources
-- Next actions
+https://github.com/user-attachments/assets/b388cd07-761b-4b05-8260-6028646c852d
 
 ## Features
 
-- Profile form for course, skills, career goal, timeline, learning style, and notes.
-- Example profile for a Junior Data Analyst path.
-- Tabbed result workspace with Overview, Roadmap, Projects, and Resources.
-- Skill gap chips and top next actions.
-- 30, 60, and 90 day timeline.
-- Portfolio project cards with proof outputs.
-- Interview preparation checklist.
-- Learning resource/source cards.
-- Light and dark theme toggle stored in `localStorage`.
-- Works locally without API keys.
+* Identifies career skill gaps
+* Creates a 30-, 60- and 90-day roadmap
+* Suggests portfolio projects and next actions
+* Provides interview preparation steps
+* Recommends useful learning resources
+* Supports light and dark themes
 
-## How The Agent Works
+## Screenshots
 
-The API route lives in `app/api/generate-roadmap/route.ts`. It calls `lib/generateRoadmap.ts`, which:
+### Career Planning Form
 
-1. Reads the student profile.
-2. Retrieves useful resources through the knowledge layer.
-3. Uses Azure OpenAI or OpenAI if environment variables are available.
-4. Falls back to a realistic local generated response if no AI key is available.
-5. Returns a structured roadmap object for the UI.
+<img width="1846" height="817" alt="Roadmaply career planning form" src="https://github.com/user-attachments/assets/61cdb2de-9b90-443b-8261-5f9d8a060aae" />
 
-## Microsoft Foundry IQ Connection
+### Personalised Roadmap
 
-The project includes a Foundry IQ-ready architecture in `lib/foundryIq.ts`.
+<img width="898" height="712" alt="Personalised career roadmap" src="https://github.com/user-attachments/assets/818b4600-065a-4935-8a19-342b8eb547ff" />
 
-The adapter is written so the app can connect to a Foundry IQ Knowledge Base or Azure AI Search-style endpoint when these environment variables are available:
+### Projects and Learning Resources
 
-- `FOUNDRY_IQ_ENDPOINT`
-- `FOUNDRY_IQ_API_KEY`
-- `FOUNDRY_IQ_KNOWLEDGE_BASE`
+<img width="797" height="676" alt="Suggested projects and learning resources" src="https://github.com/user-attachments/assets/21fb4aba-990f-4304-872a-840ba3ce7bf1" />
 
-If those variables are missing, the app uses `lib/demoKnowledgeBase.ts`, which contains a small local demo knowledge base with student and career learning resources. This keeps the project runnable during local demos while still showing the same grounding idea.
+## My Contribution
 
-Foundry IQ can connect structured and unstructured knowledge sources into knowledge bases. In a larger version of Roadmaply, those sources could include university course catalogs, career services guides, role descriptions, alumni advice, and training resources.
+This was an individual project. I developed the idea, planned the requirements and user flow, and used AI-assisted development tools to build and refine the prototype. I also tested the application and improved its features and content.
 
-The UI intentionally avoids showing technical implementation details like keys, adapters, or fallback wording to normal users. Those details stay in the code and documentation.
+## Technologies
 
-## Tech Stack
+* Next.js and React
+* TypeScript
+* Tailwind CSS
+* Next.js API Routes
+* Microsoft Foundry IQ-ready knowledge layer
+* Azure OpenAI and OpenAI API support
+* Git and GitHub
 
-- Next.js
-- TypeScript
-- Tailwind CSS
-- App Router
-- Simple API route
-- No database
-- No authentication
-
-## How To Run Locally
+## Run Locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open:
+Open `http://localhost:3000`.
 
-```bash
-http://localhost:3000
-```
-
-## Environment Variables
-
-Copy `.env.example` to `.env.local` if you want to add keys.
-
-```bash
-cp .env.example .env.local
-```
-
-The app works without any variables.
-
-Optional variables:
-
-- `OPENAI_API_KEY`
-- `OPENAI_MODEL`
-- `AZURE_OPENAI_ENDPOINT`
-- `AZURE_OPENAI_API_KEY`
-- `AZURE_OPENAI_DEPLOYMENT`
-- `AZURE_OPENAI_API_VERSION`
-- `FOUNDRY_IQ_ENDPOINT`
-- `FOUNDRY_IQ_API_KEY`
-- `FOUNDRY_IQ_KNOWLEDGE_BASE`
-
-## Demo Example
-
-Use the example button in the form:
-
-- Course: Data Analytics
-- Current skills: Excel, basic SQL, Power BI, Python basics
-- Goal: Junior Data Analyst
-- Timeline: 6 months
-- Learning style: practical projects
-
-The app should generate a roadmap with skill gaps, study phases, portfolio projects, interview prep, next actions, and learning resources.
+The application can also run without API keys by using its local demo knowledge base.
 
 ## What I Learned
 
-I learned how to keep the product experience separate from the technical architecture. The visible website should feel useful and simple for students, while the code still keeps the hackathon requirements and Foundry IQ-ready knowledge layer in place.
-
-## Future Improvements
-
-- Connect a real Foundry IQ Knowledge Base.
-- Add saved roadmaps for students.
-- Let students export the roadmap as a PDF.
-- Add more career-specific templates.
-- Let users rate whether the roadmap was useful.
-- Add university-specific resources if a school provides trusted data.
+Building Roadmaply helped me understand how an AI-assisted application can turn user information into a structured and practical plan. I gained experience with Next.js, TypeScript, API routes and responsive design, and learned how a knowledge base can support more relevant AI-generated results.
